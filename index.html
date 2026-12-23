@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilates Counter</title>
+  <meta name="description" content="Count pilates classes and see the pace needed to hit your goal.">
+  <meta name="theme-color" content="#1c1917">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pilates Counter</h1>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab" data-tab="today" aria-selected="true">Today</button>
+      <button type="button" role="tab" class="tab" data-tab="history" aria-selected="false">History</button>
+      <button type="button" role="tab" class="tab" data-tab="stats" aria-selected="false">Stats</button>
+    </nav>
+
+    <!-- TODAY -->
+    <div id="panel-today" role="tabpanel">
+      <section class="card">
+        <div class="progress-head">
+          <strong id="done">0</strong><span class="muted"> / <span id="goal-label">100</span> classes</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div><div class="bar-booked" id="bar-booked"></div></div>
+        <p class="pace" id="pace"></p>
+        <p class="muted small" id="pace-detail"></p>
+      </section>
+
+      <section class="card">
+        <h2>Log a class</h2>
+        <input id="log-date" type="date" aria-label="Class date">
+        <div class="logger">
+          <button type="button" id="log-minus" class="round" aria-label="Remove a class">−</button>
+          <button type="button" id="log-plus" class="big">🧘<span id="log-label">I went to class</span></button>
+        </div>
+        <p id="status" class="muted small" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>Goal</h2>
+        <div class="goal-grid">
+          <label>Classes <input id="goal-count" type="number" min="1" inputmode="numeric"></label>
+          <label>By <input id="goal-date" type="date"></label>
+          <label>Classes before this app <input id="earlier" type="number" min="0" inputmode="numeric"></label>
+        </div>
+        <button type="button" id="reset-goal" class="link">Reset to 100 by April 21</button>
+      </section>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="panel-history" role="tabpanel" hidden>
+      <section class="card">
+        <div class="month-nav">
+          <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+          <h2 id="month-title"></h2>
+          <button type="button" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="muted small legend">
+          <span class="swatch attended"></span> Attended
+          <span class="swatch booked"></span> Booked
+          <span class="swatch goal"></span> Goal date
+        </p>
+        <p class="muted small" id="month-summary"></p>
+      </section>
+
+      <section class="card" id="editor" hidden>
+        <h2 id="editor-title"></h2>
+        <div class="logger">
+          <button type="button" id="ed-minus" class="round" aria-label="One fewer">−</button>
+          <strong id="ed-count" class="ed-count">0</strong>
+          <button type="button" id="ed-plus" class="round" aria-label="One more">+</button>
+        </div>
+        <p class="muted small" id="editor-hint"></p>
+      </section>
+
+      <section class="card">
+        <h2>All classes</h2>
+        <ul class="list" id="class-list"></ul>
+      </section>
+    </div>
+
+    <!-- STATS -->
+    <div id="panel-stats" role="tabpanel" hidden>
+      <section class="tiles" id="tiles"></section>
+      <section class="card">
+        <h2>By day of week</h2>
+        <div class="bars" id="dow-chart"></div>
+      </section>
+      <section class="card">
+        <h2>By month</h2>
+        <div class="bars" id="month-chart"></div>
+      </section>
+      <section class="card">
+        <h2>Backup</h2>
+        <p class="muted small">Classes are saved in this browser only. Export a backup to move them to another device.</p>
+        <div class="row">
+          <button type="button" id="export" class="btn">Export</button>
+          <label class="btn">Import<input type="file" id="import" accept="application/json" hidden></label>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
