@@ -1,6 +1,6 @@
 {
-  "name": "Pilates Counter",
-  "short_name": "Pilates",
+  "name": "Pirates Counter",
+  "short_name": "Pirates",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

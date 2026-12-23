@@ -1,4 +1,4 @@
-# Pilates Counter
+# Pirates Counter
 
 Count pilates classes and see how often you need to go to hit your goal.
 

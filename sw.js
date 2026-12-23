@@ -1,4 +1,4 @@
-const CACHE = "pilates-counter-v1";
+const CACHE = "pirates-counter-v1";
 const ASSETS = ["./", "index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
