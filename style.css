@@ -91,3 +91,11 @@ input[type=number] { width: 6em; }
 
 .row { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
 .btn { font: inherit; font-size: .9rem; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); cursor: pointer; }
+
+.celebrate { border: 2px solid var(--accent); border-radius: 20px; padding: 28px 24px; background: var(--card); color: var(--fg); text-align: center; max-width: min(90vw, 360px); }
+.celebrate::backdrop { background: rgb(0 0 0 / .5); }
+.celebrate[open] { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.confetti { font-size: 3rem; }
+#celebrate-text { font-size: 1.5rem; font-weight: 800; margin: 12px 0 20px; }
+.big-close { font: inherit; font-weight: 700; padding: 10px 28px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }

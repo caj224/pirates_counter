@@ -37,8 +37,19 @@ let state = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 
 function setCount(date, n) {
+  const before = totals().done;
   if (n > 0) state.classes[date] = n; else delete state.classes[date];
   save(); renderAll();
+  celebrateIfReached(before);
+}
+
+// Pop up when a change takes you from under the goal to the goal or past it.
+function celebrateIfReached(before) {
+  const goal = state.goalCount;
+  if (before < goal && totals().done >= goal) {
+    $("celebrate-text").textContent = `DIT! You've hit ${goal} classes!`;
+    $("celebrate").showModal();
+  }
 }
 
 // ---------- derived numbers ----------
@@ -128,7 +139,8 @@ $("log-minus").onclick = () => { const d = $("log-date").value || todayIso(); se
 $("log-date").onchange = renderToday;
 $("goal-count").onchange = (e) => { const v = parseInt(e.target.value, 10); if (v > 0) state.goalCount = v; save(); renderAll(); };
 $("goal-date").onchange = (e) => { if (e.target.value) state.goalDate = e.target.value; save(); renderAll(); };
-$("earlier").onchange = (e) => { const v = parseInt(e.target.value, 10); state.earlier = v >= 0 ? v : 0; save(); renderAll(); };
+$("earlier").onchange = (e) => { const before = totals().done; const v = parseInt(e.target.value, 10); state.earlier = v >= 0 ? v : 0; save(); renderAll(); celebrateIfReached(before); };
+$("celebrate-close").onclick = () => $("celebrate").close();
 $("reset-goal").onclick = () => { state.goalCount = 100; state.goalDate = defaultGoalDate(); save(); renderAll(); };
 
 // ---------- History tab ----------
